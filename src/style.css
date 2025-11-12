@@ -1,0 +1,881 @@
+body {
+  min-height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #000;
+  color: white;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #000 60%, #001f3f);
+  color: white;
+}
+
+.hero-bg {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  background: url('./assets/juj.jpeg') no-repeat center;
+  background-size: contain;
+  opacity: 0.2;
+  z-index: 0;
+  animation: rotateGlobe 80s linear infinite;
+  transform-origin: center center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(0, 255, 200, 0.05), transparent 70%);
+  z-index: 1;
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-title {
+  font-size: 56px;
+  font-weight: 800;
+  background: linear-gradient(to right, #fefefe, #dfe7e75b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 12px rgba(63, 150, 150, 0.5);
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background-color: #9b9696;
+  animation: blink 0.8s step-end infinite;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  margin-top: 20px;
+  color: #b1c8d8;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.hero-btn {
+  margin-top: 40px;
+  background: linear-gradient(135deg, #109ec9, #00ffaa);
+  border: none;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(0, 255, 136, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-45deg);
+  transition: left 0.5s ease;
+}
+
+.hero-btn:hover::after {
+  left: 100%;
+}
+
+.hero-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px #00ff88;
+}
+
+.scroll-indicator {
+  margin-top: 60px;
+  font-size: 32px;
+  color: #00ffcc;
+  animation: bounce 2s infinite;
+}
+
+/* Animations */
+@keyframes rotateGlobe {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .hero-title {
+    font-size: 36px;
+  }
+  .hero-subtitle {
+    font-size: 16px;
+  }
+  .hero-btn {
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+}
+
+
+/* Earth Normal Section */
+
+.earth-normal {
+  padding: 100px 20px;
+  background: radial-gradient(circle at top, #0b1d30, #000);
+  color: white;
+  text-align: center;
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+
+.earth-visual {
+  margin-bottom: 40px;
+}
+
+.earth-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 70%;
+  background: rgba(6, 8, 27, 0.792);
+  /* padding: 12px; */
+  /* box-shadow: 0 0 40px rgba(0, 255, 255, 0.3); */
+  filter: brightness(1.2) contrast(1.2);
+  transition: transform 0.6s ease;
+}
+
+
+.earth-message h2 {
+  font-size: 52px;
+  margin-bottom: 20px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  animation: breathing 4s ease-in-out infinite;
+}
+
+
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+.earth-description {
+  font-size: 24px;
+  max-width: 720px;
+  margin: 0 auto 70px;
+  color: #fefefe;
+  /* text-shadow: 0 0 16px rgba(255, 255, 255, 0.3), 0 0 4px #00ffff; */
+  line-height: 1.9;
+  font-weight: 500;
+}
+
+
+.earth-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+
+.icon-block {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 28px;
+  border-radius: 20px;
+  max-width: 280px;
+  box-shadow: 0 8px 30px rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 20s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+
+.icon-block::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,255,0.1), transparent);
+  transform: rotate(45deg);
+  transition: opacity 16s ease;
+  opacity: 0;
+}
+
+.icon-block:hover::before {
+  opacity: 1;
+}
+
+.icon-block:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 12px 40px rgba(0, 255, 255, 0.4);
+}
+
+
+.icon-block span {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+
+.icon-block p {
+  font-size: 18px;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(0, 255, 255, 0.3);
+  line-height: 1.6;
+}
+
+
+@media screen and (max-width: 768px) {
+  .earth-message h2 {
+    font-size: 36px;
+  }
+  .earth-description {
+    font-size: 16px;
+  }
+  .icon-block {
+    padding: 20px;
+    max-width: 90%;
+  }
+}
+/* Earth Dark Section */
+/* .earth-dark {
+  position: relative;
+  background: radial-gradient(circle at center, #000, #111);
+  background-size: cover;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+  transition: background 2s ease;
+  min-height: 100vh;
+  max-width: 100%;
+}
+
+.earth-dark.active {
+  background: linear-gradient(to bottom, #000, #220000);
+}
+
+.dark-overlay {
+  color: #ccc;
+  margin-top: 0;
+  padding-top: 30px;
+}
+
+/* ✨ Intro Box */
+/* .intro-box {
+  opacity: 0;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #ff4444;
+  border-radius: 12px;
+  display: inline-block;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.3);
+  transition: opacity 2s ease;
+  cursor: pointer;
+}
+
+.intro-glow {
+  font-size: 32px;
+  color: #ff4444;
+  text-shadow: 0 0 10px #ff4444;
+  margin-bottom: 10px;
+  animation: pulseGlow 2s infinite;
+}
+
+.intro-sub {
+  font-size: 18px;
+  color: #ccc;
+  font-style: italic;
+}
+
+/* 🔥 Pulse Glow Animation */
+/* @keyframes pulseGlow {
+  0% { text-shadow: 0 0 10px #ff4444; }
+  50% { text-shadow: 0 0 20px #ff8888; }
+  100% { text-shadow: 0 0 10px #ff4444; }
+}  */
+
+/* 🔠 Typewriter Effect */
+/* .typewriter-real {
+  font-size: 28px;
+  color: #ff4444;
+  margin-bottom: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #ff4444;
+  animation: typingReal 4s steps(40, end), blinkReal 0.75s step-end infinite;
+}
+
+@keyframes typingReal {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blinkReal {
+  50% { border-color: transparent }
+} */
+
+/* 🔘 Button Styling */
+/* .dark-text {
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.dark-text p {
+  font-size: 16px;
+  color: #ddd;
+  margin-bottom: 30px;
+} */
+
+/* 🌊 Ripple Button */
+/* .ripple-button {
+  position: relative;
+  background-color: #ff4444;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.ripple-button::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  top: 0;
+  left: -100%;
+  transition: left 0.4s ease;
+}
+
+.ripple-button:hover::after {
+  left: 0;
+}
+
+.ripple-button:hover {
+  background-color: #ff2222;
+}  */
+/* ===== Earth Dark Section (بدون متغیر ریشه) ===== */
+.earth-dark {
+  /* پیشفرضِ پارامترهای پارالاکس نور؛ در JS با --mx/--my آپدیت می‌کنی */
+  --mx: 50%;
+  --my: 20%;
+
+  position: relative;
+  background:
+    radial-gradient(1200px 800px at var(--mx) var(--my), rgba(255,68,68,0.06), transparent 70%),
+    radial-gradient(circle at center, #000000, #111111);
+  background-size: cover;
+  text-align: center;
+  padding: 100px 20px;
+  overflow: hidden;
+  transition: background 1.8s ease, transform 0.6s ease;
+  min-height: 100dvh;
+  width: 100%;
+  isolation: isolate;
+}
+
+.earth-dark.active {
+  background:
+    radial-gradient(1100px 760px at var(--mx) var(--my), rgba(255,68,68,0.12), transparent 70%),
+    linear-gradient(to bottom, #000000, #220000);
+}
+
+/* نور پارالاکس ملایم روی محتوا */
+.dark-overlay {
+  position: relative;
+  z-index: 2;
+  color: #cccccc;
+  margin-top: 0;
+  padding-top: 30px;
+  background-image: radial-gradient(200px 160px at var(--mx) var(--my), rgba(255,68,68,0.14), transparent 70%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  transition: background-image 300ms ease, opacity 0.6s ease;
+}
+
+/* ===== Intro Box (glass + neon) ===== */
+.intro-box {
+  opacity: 0;
+  padding: 42px 44px;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  display: inline-block;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 12px 30px rgba(255, 68, 68, 0.20),
+    0 0 0 1px rgba(255,255,255,0.05) inset;
+  transition: opacity 1.2s ease, transform 350ms ease, box-shadow 350ms ease;
+  cursor: pointer;
+  will-change: transform, box-shadow;
+  position: relative;
+  overflow: hidden;
+}
+
+/* بوردِر انیمیشنی */
+.intro-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 16px;
+  background:
+    conic-gradient(from 0deg, transparent 0 240deg, rgba(255,68,68,0.55) 270deg, transparent 360deg);
+  filter: blur(6px);
+  opacity: 0.55;
+  z-index: -1;
+  animation: spinBorder 8s linear infinite;
+}
+
+@keyframes spinBorder { to { transform: rotate(360deg); } }
+
+.intro-box:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow:
+    0 16px 44px rgba(255, 68, 68, 0.33),
+    0 0 0 1px rgba(255,255,255,0.08) inset;
+}
+
+/* متن گِلو */
+.intro-glow {
+  font-size: 32px;
+  color: #ff4444;
+  text-shadow: 0 0 10px #ff4444, 0 0 24px rgba(255,68,68,0.5);
+  margin-bottom: 10px;
+  animation: pulseGlow 2s infinite;
+}
+
+.intro-sub {
+  font-size: 18px;
+  color: #dddddd;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+@keyframes pulseGlow {
+  0% { text-shadow: 0 0 10px #ff4444; }
+  50% { text-shadow: 0 0 22px #ff8888; }
+  100% { text-shadow: 0 0 10px #ff4444; }
+}
+
+/* ===== Typewriter ===== */
+.typewriter-real {
+  font-size: clamp(22px, 3vw, 30px);
+  color: #ff4444;
+  margin-bottom: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #ff4444;
+  animation: typingReal 3.8s steps(38, end), blinkReal 0.75s step-end infinite;
+  max-width: min(90vw, 52ch);
+  margin-inline: auto;
+}
+
+@keyframes typingReal { from { width: 0 } to { width: 100% } }
+@keyframes blinkReal { 50% { border-color: transparent } }
+
+/* ===== Dark Text (بعد از reveal) ===== */
+.dark-text {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  transform: translateY(8px);
+}
+
+.earth-dark.active .dark-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dark-text p {
+  font-size: clamp(15px, 2.4vw, 17px);
+  color: #dddddd;
+  margin-bottom: 30px;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+/* ===== Ripple Button ===== */
+.ripple-button {
+  position: relative;
+  background: #ff4444;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: none;
+  font-weight: 800;
+  letter-spacing: .3px;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 10px 24px rgba(255, 68, 68, 0.25);
+}
+
+.ripple-button:hover {
+  background: #ff3535;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(255, 68, 68, 0.33);
+}
+
+.ripple-button:active { transform: translateY(0); }
+
+.ripple-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255, 68, 68, 0.35),
+    0 10px 24px rgba(255, 68, 68, 0.25);
+}
+
+/* های‌لایت ملایم با :after (اسلاید از چپ) */
+.ripple-button::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  top: 0;
+  left: -100%;
+  transition: left 0.4s ease;
+}
+
+.ripple-button:hover::after { left: 0; }
+
+/* ===== Motion Preferences ===== */
+@media (prefers-reduced-motion: reduce) {
+  .earth-dark,
+  .intro-box,
+  .intro-box::before,
+  .typewriter-real,
+  .ripple-button,
+  .dark-text {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Responsiveness ===== */
+@media (max-width: 768px) {
+  .earth-dark { padding: 80px 16px; }
+  .intro-box { padding: 30px 28px; }
+  .intro-glow { font-size: 26px; }
+  .intro-sub { font-size: 16px; }
+}
+
+/* ===== گزینه اختیاری: گرِین لطیف سینماتیک ===== */
+.earth-dark::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.25) 0, transparent 50%),
+    radial-gradient(2px 2px at 80% 60%, rgba(255,255,255,0.18) 0, transparent 50%),
+    radial-gradient(2px 2px at 40% 80%, rgba(255,255,255,0.18) 0, transparent 50%);
+  mix-blend-mode: screen;
+  animation: grainMove 18s linear infinite;
+}
+
+@keyframes grainMove {
+  0%   { transform: translate3d(0,0,0) }
+  50%  { transform: translate3d(-2%, 1%, 0) }
+  100% { transform: translate3d(0,0,0) }
+} 
+
+/* Solutions Section */
+.solutions {
+  background: linear-gradient(to bottom, #ffffff, #f0fff0);
+  color: #222;
+  text-align: center;
+  padding: 100px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.solutions-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00aa66;
+  margin-bottom: 60px;
+  text-shadow: 0 0 10px #00aa66;
+}
+
+.solution-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  min-height: 300px;
+}
+
+.card {
+  background: linear-gradient(135deg, #e0ffe0, #ffffff);
+  width: 280px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 255, 128, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 128, 0.4);
+}
+
+.card-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  color: #00cc66;
+  animation: pulseIcon 2s infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  color: #006600;
+}
+
+.card p {
+  font-size: 16px;
+  color: #333;
+}
+/* Collective Impact Section */
+ .impact {
+  position: relative;
+  background: linear-gradient(to bottom, #e0ffe0, #ccffcc);
+  color: #222;
+  text-align: center;
+  padding: 60px 20px;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+
+}
+
+
+.impact-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('/assets/world-map-glow.png') no-repeat center/cover;
+  opacity: 0.1;
+  z-index: 1;
+  animation: pulseMap 6s infinite;
+}
+
+@keyframes pulseMap {
+  0% { opacity: 0.1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 0.1; }
+}
+
+ .impact-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+} 
+ 
+
+.impact-count {
+  font-size: 36px;
+  font-weight: bold;
+  color: #006600;
+  animation: fadeInUp 1.5s ease;
+}
+
+.impact-message {
+  font-size: 18px;
+  margin: 20px 0 40px;
+  color: #333;
+  animation: fadeInUp 2s ease;
+}
+
+.impact-btn {
+  background-color: #00cc66;
+  color: white;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #00cc66;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.impact-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00cc66;
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Final CTA Section */
+ .final-cta {
+  position: relative;
+  background: linear-gradient(to top, #000, #004d00);
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.cta-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* background: url('/assets/earth-sunrise.jpg') no-repeat center/cover; */
+  opacity: 0.2;
+  z-index: 1;
+  animation: sunriseGlow 10s ease-in-out infinite;
+}
+
+@keyframes sunriseGlow {
+  0% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+  100% { opacity: 0.15; }
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.cta-title {
+  font-size: 36px;
+  font-weight: bold;
+  background: linear-gradient(to right, #00ffcc, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInDown 1.5s ease;
+}
+
+.cta-subtitle {
+  font-size: 18px;
+  margin: 20px 0 40px;
+  color: #ccc;
+  animation: fadeInUp 2s ease;
+}
+
+.cta-btn {
+  background-color: #00ff88;
+  color: black;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ff88;
+  animation: pulseBtn 2s infinite;
+  transition: transform 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00ff88;
+}
+
+@keyframes pulseBtn {
+  0%, 100% { box-shadow: 0 0 15px #00ff88; }
+  50% { box-shadow: 0 0 25px #00ff88; }
+}
